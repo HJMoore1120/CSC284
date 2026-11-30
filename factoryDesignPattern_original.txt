@@ -1,0 +1,39 @@
+Your boss has come to you and wants to add some functionality to your ServerManagementTool that will help notify certain important stakeholders (these are people within the company that are in charge of the different servers) when the server is down.&nbsp; Each type of server has different stakeholders that need to be notified:
+
+FTP Server - Notify Bob
+Mail Server - Notify Sue
+Quantum Server - Notify Jack
+
+In order to add this functionality, you will want to add a method named "notify" to the IServer interface.&nbsp; This method should be a void method that accepts no arguments.&nbsp; In the implementations of this method, a message should be printed out that specifies which stakeholder it is notifying.&nbsp;
+
+Each class that implements IServer should notify it's appropriate stakeholder.&nbsp; For example, in the FTPServer's Notify() method, it should print out that it is notifying Bob about the FTP Server issues.
+
+After adding the Notify() methods to your Server classes, update the ServerManagementTool class to notify the stakeholders before it resolves the issues (when it calls the Resolve() method) with the server.&nbsp;
+
+For example, if the MailServer goes down, the output of the ServerManagementTool should look like this (user input is in bold):
+
+Which server do you want to resolve?
+mail
+Notifying Sue about Mail Server issues!
+Performing some complete Mail Server Resolution Algorithm
+Mail server has been fixed!
+
+At this point, you've expanded on the functionality of your ServerManagementTool without having to go in and change or modify any of the code inside of that specific class!&nbsp;&nbsp;&nbsp;
+
+For the submission, submit your java source code files after completing the steps above.&nbsp; You should have at the very least, the following source code files:
+
+ServerManagementTool
+IServer
+FTPServer
+MailServer
+QuantumServer
+
+If you prefer to submit an archived Eclipse project (if you used Eclipse), that is fine as well - but at the very minimum I need all of the classes mentioned above.
+
+Summary and Anecdotal Note
+
+By finishing this example, hopefully you can see how this type of design pattern can be useful.&nbsp; I will say that from prior experience, this is a very commonly used design pattern.&nbsp;
+
+A company I used to work for sold a variety of software products, and the registration procedures for the licenses of the different software products varied drastically.&nbsp; We were able to use the factory pattern to help provide a common registration interface to our customers, while handling the back end registration of each product differently.&nbsp;
+
+When we released new products or changed the registration procedure for an existing product, following this pattern made our lives much easier because we could go in and update our Factory (when adding a new product) or update the appropriate registration procedure (if it changed for an existing product) in an existing product class without needing to touch the client-facing interface.

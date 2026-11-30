@@ -1,2 +1,2 @@
-# CSC284
- Class repo
+# CSC_284
+ 284 class
